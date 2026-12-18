@@ -248,6 +248,70 @@
         }
       }
     },
+    "/api/demo": {
+      "get": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Demo Accounts",
+        "description": "Demokontona som finns, för demoraden. 404 när demoläget är av.",
+        "operationId": "demo_accounts_api_demo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoRead"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/demo/login": {
+      "post": {
+        "tags": [
+          "demo"
+        ],
+        "summary": "Demo Login",
+        "description": "Loggar in som ett demokonto, utan lösenord.",
+        "operationId": "demo_login_api_demo_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemoLogin"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeRead"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/superadmin/schools": {
       "get": {
         "tags": [
@@ -10266,6 +10330,75 @@
           "missing"
         ],
         "title": "DayState"
+      },
+      "DemoAccount": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "teacher",
+              "student",
+              "supervisor",
+              "school_admin"
+            ],
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "first_name": {
+            "type": "string",
+            "title": "First Name"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "first_name",
+          "user_id"
+        ],
+        "title": "DemoAccount"
+      },
+      "DemoLogin": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "teacher",
+              "student",
+              "supervisor",
+              "school_admin"
+            ],
+            "title": "Key"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "title": "DemoLogin"
+      },
+      "DemoRead": {
+        "properties": {
+          "accounts": {
+            "items": {
+              "$ref": "#/components/schemas/DemoAccount"
+            },
+            "type": "array",
+            "title": "Accounts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accounts"
+        ],
+        "title": "DemoRead"
       },
       "DisplayPreferences-Input": {
         "properties": {
