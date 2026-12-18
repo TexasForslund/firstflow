@@ -5,6 +5,7 @@ from app.api.routes import (
     auth,
     classes,
     contracts,
+    demo,
     forms,
     goals,
     grade_basis,
@@ -33,6 +34,7 @@ from app.api.routes import (
 api_router = APIRouter(prefix="/api")
 api_router.include_router(health.router)
 api_router.include_router(auth.router)
+api_router.include_router(demo.router)
 api_router.include_router(superadmin.router)
 api_router.include_router(schools.router)
 api_router.include_router(classes.router)

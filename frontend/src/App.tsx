@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { createBrowserRouter, createHashRouter, RouterProvider, type RouteObject } from 'react-router'
 
 import { RequireAuth, RoleHome, RoleRoute } from './auth/RequireAuth'
+import { DemoBar } from './components/DemoBar'
 import type { Role } from './auth/roles'
 import { SchoolPage } from './pages/admin/SchoolPage'
 import { Schools } from './pages/admin/Schools'
@@ -150,5 +151,10 @@ const routes: RouteObject[] = [
 const router = import.meta.env.VITE_HASH_ROUTER === '1' ? createHashRouter(routes) : createBrowserRouter(routes)
 
 export default function App() {
-  return <RouterProvider router={router} />
+  return (
+    <>
+      <RouterProvider router={router} />
+      <DemoBar />
+    </>
+  )
 }
