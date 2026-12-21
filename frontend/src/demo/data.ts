@@ -58,7 +58,7 @@ export const classes: DemoClass[] = [
 
 const names: Record<string, string[]> = {
   ee22: [
-    'Hugo Karlsson', 'Elsa Lindqvist', 'Omar Haddad', 'Maja Nordström', 'Liam Berg', 'Alva Holm',
+    'Hugo Karlsson', 'Elsa Lindqvist', 'Sonja Larsson', 'Maja Nordström', 'Liam Berg', 'Alva Holm',
     'Noah Sandberg', 'Ebba Forsberg', 'William Öberg', 'Saga Lundgren', 'Elias Wikström', 'Wilma Eriksson',
     'Leo Andersson',
   ],
@@ -167,7 +167,7 @@ export const reports: DemoReport[] = [
       { question: 'Hur svårt anser du att projektet varit?', type: 'rating', rating: 3 },
     ],
   },
-  ...['omar-haddad', 'ella-nystrom', 'tyra-soderberg'].map((studentId, i) => ({
+  ...['sonja-larsson', 'ella-nystrom', 'tyra-soderberg'].map((studentId, i) => ({
     id: `r-${studentId}-42`,
     studentId,
     week: 42,

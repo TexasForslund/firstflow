@@ -66,7 +66,7 @@ STAFF = {
 
 STUDENTS = {
     "kramfors": [
-        "Hugo Karlsson", "Elsa Lindqvist", "Omar Haddad", "Maja Nordström", "Liam Berg",
+        "Hugo Karlsson", "Elsa Lindqvist", "Sonja Larsson", "Maja Nordström", "Liam Berg",
         "Alva Holm", "Noah Sandberg", "Ebba Forsberg", "William Öberg", "Saga Lundgren",
     ],
     "umea": [

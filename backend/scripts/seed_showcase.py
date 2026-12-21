@@ -65,7 +65,7 @@ WEEKS_LEFT = 4
 STUDENTS = [
     ("Hugo Karlsson", 0.97, 0.96, 0.05, False),
     ("Elsa Lindqvist", 1.0, 1.0, 0.0, False),
-    ("Omar Haddad", 0.82, 0.78, 0.15, True),
+    ("Sonja Larsson", 0.82, 0.78, 0.15, True),
     ("Maja Nordström", 0.93, 0.92, 0.1, False),
     ("Liam Berg", 0.88, 0.85, 0.2, False),
     ("Alva Holm", 0.95, 0.96, 0.05, False),
@@ -94,7 +94,7 @@ PROJECTS = [
         "Felsökning och mätning",
         "Felsöka jordfel och kortslutning, och mäta isolationsresistans och kontinuitet.",
         ["Felsökning", "Mätning"],
-        ["Omar Haddad", "Maja Nordström"],
+        ["Sonja Larsson", "Maja Nordström"],
         1,
     ),
     (
@@ -108,7 +108,7 @@ PROJECTS = [
         "Dokumentation och egenkontroll",
         "Fylla i egenkontroller och relationsritningar efter avslutade jobb.",
         ["Dokumentation"],
-        ["Maja Nordström", "Omar Haddad", "Alva Holm"],
+        ["Maja Nordström", "Sonja Larsson", "Alva Holm"],
         None,
     ),
 ]
@@ -127,7 +127,7 @@ DONE_PROJECT = (
 CONTRACTS: dict[str, tuple[set[str] | None, int]] = {
     "Hugo Karlsson": ({"teacher"}, 2),
     "Elsa Lindqvist": ({"teacher"}, 0),
-    "Omar Haddad": ({"teacher", "supervisor"}, 7),
+    "Sonja Larsson": ({"teacher", "supervisor"}, 7),
     "Alva Holm": ({"teacher", "supervisor", "student"}, 95),
     "Liam Berg": ({"teacher", "supervisor", "student"}, 95),
     "Maja Nordström": (None, 0),
