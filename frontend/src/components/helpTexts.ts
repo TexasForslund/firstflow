@@ -35,7 +35,7 @@ export const HELP = {
     title: 'Sena och saknade redovisningar',
     body: 'En redovisning är sen när eleven skickar in den efter redovisningsdagen. Saknas betyder att eleven inte har redovisat en redovisningsdag. Eleven kan redovisa i efterhand upp till fyra veckor, så Saknas visar fyra veckor bakåt.',
     example:
-      'Klassen redovisar tisdag och fredag. Skickar Omar in tisdagens redovisning på onsdag är den sen. Har han inte skickat in fredagens syns den under Saknas.',
+      'Klassen redovisar tisdag och fredag. Skickar Sonja in tisdagens redovisning på onsdag är den sen. Har hon inte skickat in fredagens syns den under Saknas.',
   },
   logic: {
     title: 'Logik',
@@ -64,7 +64,7 @@ export const HELP = {
     title: 'Närvaron',
     body: 'Eleven checkar in i appen varje APL-dag. Handledaren bekräftar sedan att eleven var på plats. En APL-dag utan incheckning räknas som frånvaro.',
     example:
-      'Hugo checkar in 07:35 och handledaren bekräftar på kvällen, så dagen blir bekräftad. Checkar Omar inte in på tisdagen räknas tisdagen som frånvaro.',
+      'Hugo checkar in 07:35 och handledaren bekräftar på kvällen, så dagen blir bekräftad. Checkar Sonja inte in på tisdagen räknas tisdagen som frånvaro.',
   },
   remindSupervisors: {
     title: 'Väntar på handledaren',
