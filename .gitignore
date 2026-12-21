@@ -13,3 +13,7 @@ __pycache__/
 # Editor och OS
 .idea/
 .DS_Store
+
+# Servers egna Caddy-regler, t.ex. lösenordet för testmiljön
+deploy/site/*.caddy
+!deploy/site/00-tom.caddy
