@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     smtp_user: str = ""
     smtp_password: str = ""
     smtp_from: str = "Firstflow <noreply@firstflow.se>"
+    # Demoläget: en rad längst ner där man byter mellan demokontona utan lösenord. Bara för
+    # utveckling och testmiljön, och API:t vägrar starta med det påslaget i produktion.
+    demo_mode: bool = False
 
     @property
     def is_production(self) -> bool:
@@ -56,6 +59,8 @@ class Settings(BaseSettings):
             problems.append("FRONTEND_URL måste börja med https://")
         if not self.cors_origins or any(not o.startswith("https://") for o in self.cors_origins):
             problems.append("CORS_ORIGINS får bara innehålla https-adresser")
+        if self.demo_mode:
+            problems.append("DEMO_MODE får inte vara på")
         if problems:
             raise ValueError("Fel inställningar för produktion: " + "; ".join(problems))
         return self

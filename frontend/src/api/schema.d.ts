@@ -123,6 +123,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Demo Accounts
+         * @description Demokontona som finns, för demoraden. 404 när demoläget är av.
+         */
+        get: operations["demo_accounts_api_demo_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/demo/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Demo Login
+         * @description Loggar in som ett demokonto, utan lösenord.
+         */
+        post: operations["demo_login_api_demo_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/superadmin/schools": {
         parameters: {
             query?: never;
@@ -3694,6 +3734,33 @@ export interface components {
          * @enum {string}
          */
         DayState: "confirmed" | "pending" | "not_present" | "missing";
+        /** DemoAccount */
+        DemoAccount: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "teacher" | "student" | "supervisor" | "school_admin";
+            /** Label */
+            label: string;
+            /** First Name */
+            first_name: string;
+            /** User Id */
+            user_id: string;
+        };
+        /** DemoLogin */
+        DemoLogin: {
+            /**
+             * Key
+             * @enum {string}
+             */
+            key: "teacher" | "student" | "supervisor" | "school_admin";
+        };
+        /** DemoRead */
+        DemoRead: {
+            /** Accounts */
+            accounts: components["schemas"]["DemoAccount"][];
+        };
         /**
          * DisplayPreferences
          * @description Hur Firstflow visas för användaren. Inställningar, Visning.
@@ -6861,6 +6928,59 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ResetPassword"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MeRead"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    demo_accounts_api_demo_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemoRead"];
+                };
+            };
+        };
+    };
+    demo_login_api_demo_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DemoLogin"];
             };
         };
         responses: {
