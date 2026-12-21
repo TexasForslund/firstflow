@@ -1,0 +1,34 @@
+# Caddy framför Firstflow (D1). Hämtar och förnyar https-certifikat själv.
+# SITE_ADDRESS är domänen, t.ex. test.firstflow.se. Lokalt: localhost.
+{$SITE_ADDRESS} {
+	# Extra regler per miljö, t.ex. lösenord för hela testmiljön (deploy/site/*.caddy).
+	import /etc/caddy/site/*.caddy
+
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=(self)"
+		-Server
+	}
+
+	# Realtid i Meddelanden: strömmen får inte buffras.
+	handle /api/messages/events {
+		reverse_proxy backend:8000 {
+			flush_interval -1
+		}
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

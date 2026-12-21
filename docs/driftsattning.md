@@ -34,7 +34,7 @@ Webbläsare ──https──▶ Proxy (TLS, Caddy eller nginx)
 - **Meddelanden i realtid:** proxyn får inte buffra `/api/messages/events`, som är en ström (server-sent events). Se D1 i [att-gora/drift.md](../att-gora/drift.md).
 - **Frontend byggs** till statiska filer (`npm run build`) och serveras av proxyn. Ingen Vite-server i produktion.
 - **Backend körs utan `--reload`** och utan källkoden monterad. Migreringar (`alembic upgrade head`) körs som ett eget steg vid driftsättning, inte vid varje uppstart.
-- **Dagens `docker-compose.yml` och Dockerfiles är för utveckling.** Produktion får egna filer (D1).
+- **`docker-compose.yml` och `Dockerfile` är för utveckling.** Testmiljö och produktion använder `docker-compose.prod.yml`, `backend/Dockerfile.prod`, `frontend/Dockerfile.prod` och `deploy/Caddyfile` (D1). Caddy är proxyn och hämtar https-certifikat själv.
 
 ### Miljövariabler i produktion
 
@@ -77,6 +77,50 @@ Hemligheter committas aldrig. De sätts på servern eller i en hemlighetshantera
 - **Säkerhetsrubriker** i proxyn: HSTS, `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy`.
 - **Sårbarhetskontroll** av beroenden i CI, och en extern säkerhetstest innan första kommunkunden.
 - **Radering och export:** när en skola slutar ska datan kunna exporteras och sedan raderas enligt avtal.
+
+---
+
+## Starta testmiljön
+
+Servern `test.firstflow.se` hos Broadview (Ubuntu 24.04, 2 kärnor, 2 GB, 60 GB) har Docker. Logga in med `ssh texas@test.firstflow.se`.
+
+Första gången:
+
+```
+git clone https://github.com/TexasForslund/firstflow.git
+cd firstflow
+cp deploy/env.example .env
+nano .env                      # fyll i POSTGRES_PASSWORD (openssl rand -hex 24)
+```
+
+Lösenord för hela testmiljön (basic auth i Caddy). Byt `LÖSENORD`:
+
+```
+H=$(docker run --rm caddy:2 caddy hash-password --plaintext 'LÖSENORD')
+printf 'basic_auth {\n\tdemo %s\n}\n' "$H" > deploy/site/losenord.caddy
+```
+
+Bygg, migrera, fyll demoskolan och starta:
+
+```
+docker compose -f docker-compose.prod.yml build
+docker compose -f docker-compose.prod.yml up -d db
+docker compose -f docker-compose.prod.yml run --rm backend alembic upgrade head
+docker compose -f docker-compose.prod.yml run --rm backend python -m scripts.seed_demo
+docker compose -f docker-compose.prod.yml run --rm backend python -m scripts.seed_showcase
+docker compose -f docker-compose.prod.yml up -d
+```
+
+Uppdatera till senaste `main`:
+
+```
+cd firstflow && git pull
+docker compose -f docker-compose.prod.yml build
+docker compose -f docker-compose.prod.yml run --rm backend alembic upgrade head
+docker compose -f docker-compose.prod.yml up -d
+```
+
+Loggar: `docker compose -f docker-compose.prod.yml logs -f backend`.
 
 ---
 

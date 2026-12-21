@@ -14,7 +14,7 @@ Gå igenom frågorna under "Krav att stämma av med Broadview" i [docs/driftsatt
 
 ---
 
-## D1. Produktionskonfiguration ⬜
+## D1. Produktionskonfiguration ✅
 
 Väntar på: D0.
 
@@ -27,6 +27,8 @@ Väntar på: D0.
 - `.env.example` för produktion med alla variabler (utan värden).
 
 **Klart när:** en produktionsbyggd version går att starta lokalt bakom proxyn med https.
+
+Klart 2026-12-21: `docker-compose.prod.yml`, `backend/Dockerfile.prod` (2 workers, icke-root), `frontend/Dockerfile.prod` (bygger och serverar med Caddy), `deploy/Caddyfile` (https, säkerhetsrubriker, ingen buffring av Meddelanden-strömmen) och `deploy/env.example`. Lösenord för hela miljön läggs i `deploy/site/` på servern. Provat lokalt med https, migrering, demodata, lösenordet och demoraden. Så startar du: [docs/driftsattning.md](../docs/driftsattning.md).
 
 ---
 
