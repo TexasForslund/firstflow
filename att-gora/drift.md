@@ -39,7 +39,7 @@ Väntar på: D1.
 Testmiljö hos Broadview med egen databas och demodata från `seed_demo` (`ENVIRONMENT=test`). Används för demo och systemvisningen i Norrköping.
 
 Demoraden (Texas plan för demot, 2026-12-18) är byggd: en rad längst ner där man byter mellan lärare, elev, handledare och skoladmin utan lösenord. Den syns bara med `DEMO_MODE=true`, och API:t vägrar starta med den påslagen i produktion. I testmiljön behövs också:
-- `seed_demo` och `seed_showcase`, och en återställning av demoskolan varje natt så att demot börjar från samma läge (återställningen är inte byggd än).
+- `seed_demo` och `seed_showcase`, och en återställning av demoskolan varje natt så att demot börjar från samma läge: `scripts/reset_demo.py`, körs med cron på servern (se docs/driftsattning.md).
 - Ett gemensamt lösenord för hela sidan i proxyn (basic auth), så att bara de vi ger det kan öppna demot.
 
 **Klart när:** testmiljön nås på sin domän med https och demokontona fungerar.

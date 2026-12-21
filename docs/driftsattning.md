@@ -122,6 +122,18 @@ docker compose -f docker-compose.prod.yml up -d
 
 Loggar: `docker compose -f docker-compose.prod.yml logs -f backend`.
 
+Återställ demot varje natt kl. 02.00 UTC (03.00 svensk vintertid). Allt i databasen raderas och demoskolan skapas på nytt, så varje demo börjar från samma läge. Läggs in en gång:
+
+```
+(crontab -l 2>/dev/null; echo "0 2 * * * cd ~/firstflow && docker compose -f docker-compose.prod.yml run --rm backend python -m scripts.reset_demo >> ~/aterstall-demo.log 2>&1") | crontab -
+```
+
+Återställ direkt, t.ex. före en demo:
+
+```
+cd ~/firstflow && docker compose -f docker-compose.prod.yml run --rm backend python -m scripts.reset_demo
+```
+
 ---
 
 ## Ordning
